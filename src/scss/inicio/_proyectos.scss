@@ -1,0 +1,142 @@
+@use "../base/variables" as v;
+@use "../base/mixins" as m;
+
+.projects {
+  position: relative;
+  z-index: 1;
+  background-color: v.$negro-fondo;
+  background-image: radial-gradient(circle at 50% 50%, rgba(v.$secundario, 0.15) 0%, transparent 60%);
+  color: v.$blanco;
+  text-align: center;
+  padding-block: 10rem;
+
+  h3 {
+    font-size: clamp(3rem, 5vw, 4.2rem);
+    font-weight: v.$bold;
+    margin-bottom: 1.5rem;
+    @include m.texto-degradado(v.$acento-glow, v.$primario-glow);
+    display: inline-block;
+  }
+
+  p {
+    font-family: v.$fuente-secundaria;
+    font-size: 1.8rem;
+    color: v.$gris;
+    margin-bottom: 6rem;
+  }
+
+  &_cards {
+    @include m.contenedor;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3.5rem;
+    justify-items: center;
+
+    @media (min-width: 600px) {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    @media (min-width: v.$desktop) {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4rem;
+    }
+  }
+
+  .card {
+    all: unset;
+    display: block;
+    position: relative;
+    cursor: pointer;
+    width: 100%;
+    max-width: 38rem;
+    height: 26rem;
+    border-radius: 20px;
+    border: 1px solid v.$oscuro-border;
+    overflow: hidden;
+    background-color: v.$negro-fondo;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.5);
+    transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+
+    &_bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+      z-index: 0;
+    }
+
+    &_overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba(v.$negro-fondo, 0.2) 20%,
+        rgba(v.$negro-fondo, 0.95) 85%
+      );
+      transition: opacity 0.4s ease;
+      z-index: 1;
+    }
+
+    &_content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 3rem;
+      text-align: left;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+
+      h4 {
+        font-family: v.$fuente-principal;
+        font-size: 2.2rem;
+        font-weight: v.$bold;
+        margin: 0 0 1rem 0;
+        color: v.$blanco;
+        letter-spacing: -0.5px;
+      }
+
+      .card_link {
+        font-family: v.$fuente-secundaria;
+        font-size: 1.3rem;
+        font-weight: v.$bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: v.$acento-glow;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+      }
+    }
+
+    /* Hover effects */
+    &:hover {
+      transform: translateY(-5px);
+      border-color: rgba(v.$primario-glow, 0.3);
+      box-shadow: 
+        0 20px 40px -15px rgba(v.$primario-glow, 0.3),
+        0 0 20px rgba(v.$acento-glow, 0.1);
+
+      .card_bg {
+        transform: scale(1.1);
+      }
+
+      .card_overlay {
+        background: linear-gradient(
+          to bottom,
+          rgba(v.$negro-fondo, 0.1) 15%,
+          rgba(v.$negro-fondo, 0.98) 80%
+        );
+      }
+
+      .card_link {
+        color: v.$blanco;
+        transform: translateX(5px);
+        text-shadow: 0 0 8px rgba(v.$acento-glow, 0.6);
+      }
+    }
+  }
+}

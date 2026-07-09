@@ -1,0 +1,14 @@
+@use "../base/variables" as v;
+
+footer {
+  position: relative;
+  z-index: 1;
+  background-color: v.$azul-oscuro;
+  display: flex;
+  padding: 0 2rem;
+  justify-content: center;
+  align-items: center;
+
+  height: 10rem;
+  color: v.$blanco;
+}

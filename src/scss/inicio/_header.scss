@@ -1,0 +1,270 @@
+@use "../base/variables" as v;
+@use "../base/mixins" as m;
+
+header#Inicio {
+  position: relative;
+  background-color: v.$negro-fondo;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(v.$primario-glow, 0.15) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(v.$acento-glow, 0.15) 0%, transparent 40%),
+    linear-gradient(to bottom, rgba(v.$negro-fondo, 0.5), v.$negro-fondo);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: hidden;
+
+  /* Animated neon grid line */
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(v.$acento-glow, 0.4), rgba(v.$primario-glow, 0.4), transparent);
+  }
+}
+
+.contenedor {
+  width: min(95%, 120rem);
+  margin: 0 auto;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+
+  .texto_header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: v.$blanco;
+    margin-top: 6rem;
+    z-index: 1;
+
+    h1 {
+      font-size: clamp(4.5rem, 8vw, 9rem);
+      font-weight: v.$black;
+      margin: 0 0 1.5rem 0;
+      letter-spacing: -2px;
+      line-height: 1.1;
+      @include m.texto-degradado(v.$acento-glow, v.$secundario-glow);
+      filter: drop-shadow(0 4px 12px rgba(v.$primario-glow, 0.25));
+    }
+
+    h4 {
+      font-family: v.$fuente-secundaria;
+      font-size: clamp(1.6rem, 3vw, 2.4rem);
+      font-weight: v.$delgada;
+      color: v.$gris-claro;
+      margin: 0;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      opacity: 0.9;
+    }
+  }
+}
+
+/* Glassmorphic Navbar */
+.navegacion-principal {
+  position: absolute;
+  top: 3rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-width: 80rem;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 1.5rem 3rem;
+  border-radius: 50px;
+  background: rgba(v.$negro-fondo, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid v.$oscuro-border;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &.fixed {
+    position: fixed;
+    top: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.7), 0 1px 0 0 rgba(255, 255, 255, 0.1) inset;
+    background: rgba(10, 10, 12, 0.8);
+    border-color: rgba(v.$primario-glow, 0.2);
+    animation: slideDownNav 0.4s ease;
+  }
+
+  .links {
+    font-size: 1.5rem;
+    font-family: v.$fuente-principal;
+    font-weight: v.$bold;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 0 2rem;
+    color: v.$gris;
+    position: relative;
+    padding-bottom: 0.5rem;
+
+    &::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background: linear-gradient(90deg, v.$acento-glow, v.$primario-glow);
+      transition: all 0.3s ease;
+      transform: translateX(-50%);
+    }
+
+    &:hover,
+    &.active {
+      color: v.$blanco;
+      text-shadow: 0 0 10px rgba(v.$acento-glow, 0.5);
+
+      &::after {
+        width: 100%;
+      }
+    }
+  }
+}
+
+/* Mobile Nav Menu Styles */
+#menu-mobile {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  z-index: 100;
+  display: none;
+  background: rgba(v.$negro-fondo, 0.7);
+  backdrop-filter: blur(10px);
+  border: 2px solid v.$oscuro-border;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  img {
+    height: 2.2rem;
+  }
+
+  &:hover {
+    border-color: v.$acento-glow;
+    box-shadow: 0 0 15px rgba(v.$acento-glow, 0.3);
+  }
+
+  &.mostrar {
+    display: grid !important;
+  }
+
+  &.ocultar {
+    display: none !important;
+  }
+
+  @media (max-width: v.$tablet) {
+    display: grid;
+  }
+}
+
+#cerrar-menu {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  z-index: 101;
+  display: none;
+  background: rgba(v.$negro-fondo, 0.7);
+  backdrop-filter: blur(10px);
+  border: 2px solid v.$oscuro-border;
+  width: 5rem;
+  height: 5rem;
+  border-radius: 50%;
+  place-items: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  img {
+    height: 2rem;
+  }
+
+  &.mostrar {
+    display: grid !important;
+  }
+
+  &.ocultar {
+    display: none !important;
+  }
+
+  &:hover {
+    border-color: v.$rojo;
+    box-shadow: 0 0 15px rgba(v.$rojo, 0.3);
+  }
+}
+
+@media (max-width: v.$tablet) {
+  .navegacion-principal {
+    display: none;
+
+    &.fixed {
+      display: none;
+    }
+
+    &.m_columna {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      border-radius: 0;
+      transform: none;
+      background: rgba(v.$negro-fondo, 0.95);
+      border: none;
+      backdrop-filter: blur(20px);
+      z-index: 99;
+      animation: fadeInMobileMenu 0.4s ease;
+
+      .links {
+        font-size: 2.5rem;
+        margin: 2.5rem 0;
+      }
+    }
+
+    &.ocultar {
+      display: none;
+    }
+  }
+}
+
+/* Animations */
+@keyframes slideDownNav {
+  0% {
+    top: -5rem;
+    opacity: 0;
+  }
+
+  100% {
+    top: 2rem;
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInMobileMenu {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
